@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader svg {
+  width: 140px;
+  stroke: #4da3ff;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+.cart-lines {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: drawCart
+   2s infinite ease-in-out;
+}
+
+.cart-handle {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: drawHandle
+   2s infinite ease-in-out;
+}
+
+.wheel {
+  animation: wheelBlink 
+  2s infinite ease-in-out;
+}
+
+/* Animations */
+@keyframes drawCart {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes drawHandle {
+  0% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wheelBlink {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
